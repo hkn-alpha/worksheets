@@ -10,30 +10,30 @@
 
 -Blank Notes:
   
--Solutions Notes:
+-Solutions Notes: Missing solutions for problems 3-5, 8-12, 15-16
   
--Date Last Updated:
+-Date Last Updated: 12/5/26
 
 # Midterm 2:
 
--Blank Notes:
+-Blank Notes: Does not exist
   
--Solutions Notes:
+-Solutions Notes: Does not exist
   
--Date Last Updated:
+-Date Last Updated: 12/5/26
 
 # Midterm 3:
 
--Blank Notes:
+-Blank Notes: Does not exist
   
--Solutions Notes:
+-Solutions Notes: Does not exist
   
--Date Last Updated:
+-Date Last Updated: 12/5/26
 
 # Final:
 
--Blank Notes:
+-Blank Notes: 
   
--Solutions Notes:
+-Solutions Notes: Question 27: Incomplete solution
   
--Date Last Updated:
+-Date Last Updated: 12/5/26
