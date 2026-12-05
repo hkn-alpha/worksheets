@@ -50,8 +50,8 @@ This worksheet does not cover content in lectures after November 25th and is not
 % Solution steps
 \begin{align*}
     E_c &= \frac{1}{2}CV^2 \\ 
-    &= \frac{1}{2} \cdot (4 \cdot 10^{-9}) \cdot 9 \\
-    &= \boxed{1.8 \cdot 10^{-8} \ J}
+    &= \frac{1}{2} \cdot (4 \cdot 10^{-9}) \cdot 9^2 \\
+    &= \boxed{1.62 \cdot 10^{-7} \ J}
 \end{align*}
 
 \textbf{Question 4:} What voltage is needed to charge the capacitor from the above question enough to lift a 2-gram mass 15 cm?
@@ -66,7 +66,7 @@ This worksheet does not cover content in lectures after November 25th and is not
 
 \section*{Kirchoff's Laws/Dividers}
 
-\textbf{Question 5:} Given the circuit below, find V1, V3, V6, I2, I4, and I5. ($V_2=16V, V_4=14V, V_5=20V, I_1=2A, I_3=3A, I_6=0A$)
+\textbf{Question 5:} Given the circuit below, find $V_1$, $V_3$, $V_6$, $I_2$, $I_4$, and $I_5$. ($V_2=16V, V_4=14V, V_5=20V, I_1=2A, I_3=3A, I_6=0A$)
 
 \begin{center}
     \includegraphics[width=0.75\linewidth]{figures/2.png}
@@ -210,7 +210,7 @@ We calculate the equivalent resistance step by step:
 9. \( R_{p4} \) and \( R_1 \) are in series:  
    \( R_{s5} = R_{p4} + R_1 = 10 \, \Omega \).
 
-Thus, the total equivalent resistance is \( R_{\text{eq}} = 10 \, \Omega \).
+Thus, the total equivalent resistance is \( \boxed{ R_{\text{eq}} = 10 \, \Omega. } \)
 
 \bigskip
 
@@ -233,7 +233,7 @@ For the second circuit:
 5. The 4$\Omega$ from Step 4 and the 2$\Omega$ resistor are in series:  
    \( R_{\text{eq}} = 4 \, \Omega + 2 \, \Omega = 6 \, \Omega \).
 
-Thus, the total equivalent resistance is \( \boxed{ R_{\text{eq}} = 6 \, \Omega } \).
+Thus, the total equivalent resistance is \( \boxed{ R_{\text{eq}} = 6 \, \Omega. } \)
 \bigskip
 
 
@@ -254,14 +254,14 @@ We know from Question 9 that the equivalent resistance \( R_{\text{eq}} = 6 \, \
     \[
     I_{\text{middle}} = I_{\text{total}} \times \frac{R_{\text{right}}}{R_{\text{middle}} + R_{\text{right}}} = 1.5 \, \text{A} \times \frac{12 \, \Omega}{6 \, \Omega + 12 \, \Omega} = 1 \, \text{A}.
     \]
-    Thus, the current through the 3\(\Omega\) resistor is \( 1 \, \text{A} \).
+    Thus, the current through the 3\(\Omega\) resistor is \( \boxed{ 1 \, \text{A}. } \)
 \\
 \item What is the power through the 3 ohm resistor?
 \\
 \\
 The power dissipated through a resistor is given by \( P = I^2 R \). For the 3\(\Omega\) resistor:
     \[
-    P_3 = I_{\text{3}\Omega}^2 \times 3 \, \Omega = (1 \, \text{A})^2 \times 3 \, \Omega = 3 \, \text{W}.
+    P_3 = I_{\text{3}\Omega}^2 \times 3 \, \Omega = (1 \, \text{A})^2 \times 3 \, \Omega = \boxed{3 \, \text{W}.}
     \]
 
 
@@ -274,7 +274,7 @@ The current through the 8\(\Omega\) resistor is the same as the current through 
     \]
     The power dissipated through the 8\(\Omega\) resistor is:
     \[
-    P_8 = I_{\text{8}\Omega}^2 \times 8 \, \Omega = (0.5 \, \text{A})^2 \times 8 \, \Omega = 2 \, \text{W}.
+    P_8 = I_{\text{8}\Omega}^2 \times 8 \, \Omega = (0.5 \, \text{A})^2 \times 8 \, \Omega = \boxed{2 \, \text{W}.}
     \]
 
 \item What resistor has the highest power output?
@@ -288,20 +288,41 @@ Since power is given by \( P = I^2 R \), we can analyze the power dissipated in 
 \\
 - The power through the 2\(\Omega\) resistor is \( P = 1.5^2 \times 2 = 4.5 \, \text{W} \).
 
-Thus, the 2\(\Omega\) resistor has the highest power output.
+Thus, the \(\boxed{2\Omega}\) resistor has the highest power output.
 \end{enumerate}
 
 \section*{PWM}
 \textbf{Question 11:} Imagine a square wave that outputs 15W from 0 to 12 seconds and 5W from 12 to 20 seconds. This square wave corresponds to a 10 ohm resistor.
 \begin{enumerate}
     \item What is the Average Power of this waveform?
+    \\
+    \\
+    The average power is a weighted average: 
+
+    $$\frac{15*(12-0) + 5*(20-12)}{20} = \boxed{11 \text{W}.}$$
+    
     \item What is the RMS Voltage of this waveform?
+    \\
+    $$ P_{avg} = {V_{RMS}}^2 / R $$
+    $$ V_{RMS} = \sqrt{R*P_{avg}} = \sqrt{10*11} = \sqrt{110} = \boxed{10.488 \, \text{W}}$$
+    
 \end{enumerate}
+
+\pagebreak
+
 \textbf{Question 12:} Given a limited portion of this graphed waveform, what is its duty cycle?
 
 \begin{center}
 
         \includegraphics[width=0.75\linewidth]{figures/8.png}
+        
+        Look at one complete ``on" duration and ``off" duration: 
+        
+        ``on": from 3 to 5 so 5 - 3 = 2 time units.
+
+        ``off": from 1 to 3 so 3 - 1 = 2 time units.
+
+        $$\text{Duty cycle = } \frac{T_{on}}{T} = \frac{T_{\text{on}}}{T_{\text{on}} + T_{\text{off}}} = \frac{2}{2+2} = 0.50 \cdot 100\% = \boxed{50\%}$$
 \end{center}
 
 \pagebreak
@@ -311,10 +332,57 @@ Thus, the 2\(\Omega\) resistor has the highest power output.
 \begin{center}
 
         \includegraphics[width=0.75\linewidth]{figures/12.png}
+        
+        Open circuit voltage: $I = 0$. Let $I_1$ be the current through the 5 $\Omega$ resistor (from right to left), and let $I_2$ be the current down the 20 $\Omega$ resistor (top to bottom).
+        $$ \text{KCL at top node: } 3 = I_1 + I_2. $$
+        $$ \text{KVL on left loop: } 5I_1 + 25 = 20I_2. $$
+        Substitute $3 - I_2$ for $I_1$ in to the second equation to solve for $I_2$.
+        \begin{align*}
+             5(3 - I_2) + 25 &= 20I_2\\
+         15 - 5I_2 + 25 &= 20I_2\\
+         25I_2 &= 40 \\
+         I_2 &= \frac{8}{5}
+        \end{align*}
+        Since the voltage across the 20 $\Omega$ resistor is the open circuit voltage (since the voltage across the 4 $\Omega$ resistor is 0), we have
+        $$V_{oc} = \frac{8}{5}\cdot20 = \boxed{32\, \text{V}}$$
+
+        Short circuit current: $$I_{sc} = \frac{V_{oc}}{R_{T}}$$
+        To find $R_T$, set voltage sources and current sources to 0. For voltage sources, this means it is now a short (0V), and for current sources, this means it is now open (0A).
+        The resulting circuit is a 5 $\Omega$ resistor in parallel with a 20 $\Omega$ resistor, with a 4 $\Omega$ resistor connected at the top node.
+        5 $\Omega$ and 20 $\Omega$ resistor in parallel: $$R_{parallel} = \left( \frac{1}{5} + \frac{1}{20} \right)^{-1} = 4 \, \Omega$$
+        Now, the 4 $\Omega$ resistor is in parallel with the other 4 $\Omega$ resistor, so we have
+        $$ R_{T} = 4 + 4 = 8 \, \Omega \implies I_{sc} = \frac{V_{oc}}{R_{T}} = \frac{32}{8} = \boxed{4 \, \text{A}}$$
+        Alternatively, one could use KVL and KCL equations to find $I_{sc}$ without needing $V_{oc}$ and $R_{T}$.
 
 \end{center}
 
 \textbf{Question 14:} If this circuit were to be placed in series with another circuit with an IV equation of \(I = 0.005V - 0.025\), assuming the same polarities given above, what would be the operating current and voltage?
+\\
+\\
+The IV equation of the circuit above is 
+\begin{align*}
+I &= -\frac{1}{R_{T}}V + I_{sc}\\
+I &= -\frac{1}{8}V + 4
+\end{align*}
+
+In parallel, the two circuits share the same voltage, and the currents are opposite of each other. We rewrite the IV equations as functions of I:
+\begin{align*}
+V_1 &= 200I_1 + 5\\
+V_2 &= -8I_2 + 32\\
+V_1 &= V_2\\
+I_1 &= -I_2\\
+\end{align*}
+Solving the system of equations, we have
+\begin{align*}
+    V_1 &= V_2\\
+    200I_1 + 5 &= -8I_2 + 32\\
+    200I_1 + 5 &= 8I_1 + 32\\
+    192I_1 &= 27\\
+    I_1 &= \frac{27}{192} = \frac{9}{64}
+\end{align*}
+Solving for $V$, we have $V = 200\cdot\frac{9}{64} + 5 = 33.125$.
+$$ \boxed{I = \frac{9}{64}\,\text{A}\quad V=\frac{265}{8} = 33.125\,\text{V}} $$
+\newline
 
 \textbf{Question 15:} If the open circuit voltage of a circuit containing ideal sources and resistors is measured at Voc = 8 V, while the current through the short circuit across the circuit is Isc = 200 mA, what would be the power in watts absorbed by an ideal voltage source, Vs = 4, placed across the terminals?
 
@@ -323,10 +391,33 @@ Thus, the 2\(\Omega\) resistor has the highest power output.
 
 \end{center}
 
+The IV equation of the circuit is
+\begin{align*}
+    I &= -\frac{1}{R_T}V + I_{sc}.\\
+    R_T &= \frac{V_{oc}}{I_{sc}} = \frac{8}{0.2} = 40 \Omega\\
+    I &= -\frac{1}{40}V + 0.2
+\end{align*}
+For $V_S = 4,$ $I = -\frac{1}{40}4 + 0.2 = 0.1$ A. Therefore, we have
+$$P_{\text{abs}} = VI = 4\cdot0.1 = \boxed{0.4\,\text{W}}.$$
+
+
 \section*{Norton and Thevenin}
-\textbf{Question 16:} Give Norton and Thevenin Forms for the subcircuit shown on the previous page.
+\textbf{Question 16:} Give Norton and Thevenin Forms for the subcircuit from Question 13.
+
+Norton:
+$$\boxed{I_N = I_{sc} = 4\,\text{A},\, R_N = R_T = 8\,\Omega}$$
+
+Thevenin:
+$$\boxed{V_T = V_{oc} = 32\,\text{V},\, R_T = 8\,\Omega}$$
 
 \textbf{Question 17:} What is the Norton resistance of the circuit below? What is the Thevenin Resistance?
+\newline
+
+To find $R_N$, set current sources to open and voltage sources to short. We have two $8\,\Omega$ and one $4\,\Omega$ resistor in series.
+The combined resistance of these three resistors is $8 + 4 + 8 = 20\,\Omega$. This $20\,\Omega$ resistor is in parallel with a $5\,\Omega$ resistor, so the equivalent resistance is
+$$\left(\frac{1}{20} + \frac{1}{5}\right)^{-1} = 4\,\text{A}.$$
+Therefore, $R_N = R_T = \boxed{4\,\text{A}}$.
+\newline
 
 \textbf{Question 18:} Draw the Thevenin and Norton Equivalents.
 
@@ -335,15 +426,79 @@ Thus, the 2\(\Omega\) resistor has the highest power output.
 
 \end{center}
 
-\section*{Nodal Analysis}
-\textbf{Question 19:} Find the voltage at node A for this circuit.
+To find the Thevenin equivalent, we need to find $V_T = V_{oc}$. We perform KCL on the node between the 4 $\Omega$ and 8 $\Omega$ resistor to obtain two currents $I$ to the right and $2 - I$ downwards.
+We then use KVL on the middle loop to obtain the equation
+$$ 4(2 - I) + 12 = (8 + 5 + 8)I.$$
+Solving the equation gives $ I = 0.8 \, \text{A}$. $V_{oc}$ is in parallel to the 5 $\Omega$ resistor, and therefore,
+$$ V_{oc} = 5I = 5\cdot0.8 = 4 \, \text{V}. $$
+The Thevenin equivalent is therefore
+$$R_T = 4\, \Omega,\, V_T = 4\, \text{V}$$
+\newline
 
-\textbf{Question 20:} Find the voltage drop across the 10, 30, and 50 ohm resistors.
+To find the Norton equivalent, we need to find $I_N = I_{sc}$. We short the two open terminals, which shorts the 5 $\Omega$ resistor. We then perform KCL on the node between the 4 $\Omega$ and 8 $\Omega$ resistor to obtain two currents $I$ to the right and $2 - I$ downwards.
+We then use KVL on the middle loop to obtain the equation
+$$ 4(2 - I) + 12 = (8 + 8)I.$$
+Solving gives $I = 1\, \text{A}$. The Norton equivalent is therefore
+$$R_N = 4\, \Omega,\, I_N = 1\, \text{A}$$
 
 \begin{center}
-    \includegraphics[width=0.75\linewidth]{figures/34.png}
+    \includegraphics[width=1\linewidth]{figures/18_sol.png}
+
 \end{center}
 
+
+\section*{Nodal Analysis}
+
+\begin{center}
+    \includegraphics[width=0.7\linewidth]{figures/34.png}
+\end{center}
+\textbf{Question 19:} Find the voltage at node A for the above circuit.
+
+At node B, the voltage is $V_B = 0 + 10 = 10 V$.
+\newline
+
+Let $I_1$ be the current through the 10 $\Omega$ resistor from A to B. Let $I_2$ be the current through the 20 $\Omega$ resistor from A to D.
+Then
+$$ I_1 = \frac{V_A - V_B}{10} = \frac{V_A - 10}{10}$$
+$$ I_2 = \frac{V_A - V_D}{20} = \frac{V_A - 0}{20} = \frac{V_A}{20} $$
+By KCL on node A, we have
+$$ 2 = I_1 + I_2.$$
+Substituting $I_1$ and $I_2$, we have
+\begin{align*}
+ 2 &= \frac{V_A - 10}{10} + \frac{V_A}{20} = \frac{2V_A - 10}{20}\\
+ &= \frac{2V_A - 20}{20} + \frac{V_A}{20}\\
+ &= \frac{3V_A - 20}{20}\\
+ 40 &= 3V_A - 20\\
+ 3V_A &= 60\\
+ V_A &= 20
+\end{align*}
+Therefore, $V_A = \boxed{20 \text{V}}.$
+\newline
+
+\textbf{Question 20:} Find the voltage drop across the 10, 30, and 50 $\Omega$ resistors.
+\newline
+
+From the previous problem, we know $V_A = 20$ V and $V_B = 10$ V.
+The voltage drop across the 10 $\Omega$ resistor is $V_B - V_A = 10 - 20 = \boxed{-10 \text{V}}.$
+\newline
+
+Let $I_3$ be the current through the 30 $\Omega$ resistor from D to C. Let $I_4$ be the current through the $50 \Omega$ resistor from B to C.
+Then
+$$ I_3 = \frac{V_D - V_C}{30} = \frac{0 - V_C}{30} = -\frac{V_C}{30}$$
+$$ I_4 = \frac{V_B - V_C}{50} = \frac{10 - V_C}{50}$$
+By KCL on node C, we have
+$$ I_3 + I_4 = 2.$$
+Substituting $I_3$ and $I_4$, we have
+\begin{align*}
+-\frac{V_C}{30} + \frac{10 - V_C}{50} &= 2\\
+-5V_C + 30 - 3V_C &= 300\\
+-8V_C &= 270\\
+V_C &= -\frac{270}{8}\\
+    &= -\frac{135}{4}
+\end{align*}
+The voltage drop across the 30 $\Omega$ resistor is $V_D - V_C = 0 - (-\frac{135}{4}) = \boxed{\frac{135}{4} \text{V}}.$
+\newline
+The voltage drop across the 50 $\Omega$ resistor is $V_C - V_B = -\frac{135}{4} - 10 = \boxed{-\frac{175}{4} \text{V}}.$
 \pagebreak
 
 \section*{Diodes}
@@ -462,15 +617,35 @@ Since $V_{CE}$ is in the range $V_{CE,sat} < V_{CE} < V_{CC}$, we know our assum
 
 
 \section*{MOSFETs/cMOS logic}
-\textbf{Question 25:} An IC dissipates 110W. If the IC has a 5\% activity factor \(\alpha\), frequency of 10GHz, and 1nF gate capacitance, what is the maximum number of transistors that can be in the IC if it can operate at up to 9V?
+\textbf{Question 25:} An IC dissipates 110W. If the IC has a 5\% activity factor \(\alpha\), frequency of 10GHz, and 1fF gate capacitance, what is the maximum number of transistors that can be in the IC if it can operate at up to 9V?
+
+$P = 110$ W, $f = 10\cdot10^9$ Hz, $a = 0.05$, $C = 10^{-15}$ F, and $V = 9$ V.
+\begin{align*}
+    P &= fanCV^2 \\
+    n &= \frac{P}{faCV^2}\\
+      &= \frac{110}{(10\cdot10^9)\cdot0.05\cdot10^{-15}\cdot9^2}\\
+      &= 2.72 \cdot 10^6.
+\end{align*}
+
+The maximum number of transistors that can be in the IC is $\boxed{2.72\cdot10^6}$ (2.72 million).
 
 \begin{center}
 
         \includegraphics[width=1\linewidth]{figures/78.png}
 \end{center}
 
-\textbf{Question 26:} The given circuit with a MOSFET in series with a voltage source of 6V and a resistor with a resistance of 120\(\Omega\)
-Find the transistor parameter k and a value for VDS that results in I = 30 mA, given that VGS - VTH = 2.
+\textbf{Question 26:} The given circuit with a MOSFET in series with a voltage source of 6V and a resistor with a resistance of 120\(\Omega\).
+Find the transistor parameter k and a value for $V_{DS}$ that results in $I = 30$ mA, given that $V_{GS} - V_{TH} = 2$.
+\newline
+
+From the graph, we can see that for $I = 30$ mA and $V_{GS} - V_{TH} = 2$, $\boxed{V_{DS} = 1.5 \,\text{V}}$.
+We are in the Ohmic region, where $I_D = kV_{DS}(V_{GS} - V{TH})$. Since the point (1.5, 30) is in the Ohmic region for $V_{GS} - V_{TH} = 2$, we have
+\begin{align*}
+    30 &= k\cdot1.5\cdot2\\
+    k &= \frac{30}{1.5\cdot2}\\
+    k &= 10
+\end{align*}
+Therefore, $\boxed{k = 10\,\frac{\text{mA}}{\text{V}^2}}$.
 
 \section*{Bonus Questions}
 
@@ -480,5 +655,10 @@ Find the transistor parameter k and a value for VDS that results in I = 30 mA, g
 
     \includegraphics[width=0.75\linewidth]{figures/99.png}
 \end{center}
+
+To find $R_T$, set voltage sources to 0 V (short) and current sources to 0 mA (open).
+$R_T = 100\, \Omega$ since the resistors on the right are disconnected from the circuit since the current source is open.
+
+
 
 \end{document}
