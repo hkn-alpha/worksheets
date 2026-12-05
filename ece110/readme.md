@@ -8,27 +8,27 @@
 
 # Midterm 1:
 
--Blank Notes:
+-Blank Notes: Does not exist
   
--Solutions Notes:
+-Solutions Notes: Does not exist
   
--Date Last Updated:
+-Date Last Updated: 12/5/26
 
 # Midterm 2:
 
--Blank Notes:
+-Blank Notes: Does not exist
   
--Solutions Notes:
+-Solutions Notes: Does not exist
   
--Date Last Updated:
+-Date Last Updated: 12/5/26
 
 # Midterm 3:
 
--Blank Notes:
+-Blank Notes: Does not exist
   
--Solutions Notes:
+-Solutions Notes: Does not exist
   
--Date Last Updated:
+-Date Last Updated: 12/5/26
 
 # Final:
 
