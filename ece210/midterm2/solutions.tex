@@ -4,6 +4,7 @@
 \usepackage{gensymb}
 \usepackage[utf8]{inputenc}
 \usepackage[lmargin=71pt, tmargin=1.2in]{geometry}
+\usepackage{circuitikz}
 \thispagestyle{empty}
 
 \begin{document}
@@ -178,7 +179,7 @@ Determine the output if $f(t)$ is the input to an LTI system with frequency resp
 
 \textbf{Solution: } First notice that the frequency response $H(\omega)$ only has non-zero outputs for frequencies between $\pm 8$ rad/s. The Fourier series works with multiples of the fundamental frequency $\omega_0$, so the only Fourier series coefficients that produce a non-zero output are up to $F_{\pm 2}$. Notice that $n=3$ has a frequency of $3 \cdot 3 = 9$ rad/s, which is outside the range $[-8,8]$. \\
 
-The output Fourier series coefficients $Y_n$ are given by $Y_n = \sum_{n=-2}^{2} F_n \cdot H(n\omega_0)$. Start with $n=0$.
+The output Fourier series coefficients $Y_n$ are given by $Y_n = F_n \cdot H(n\omega_0)$ for $n = -2, \dots, 2$ (and $Y_n = 0$ otherwise). Start with $n=0$.
 
 \[
 F_0 = 0,\ H(0) = 4
@@ -186,16 +187,16 @@ F_0 = 0,\ H(0) = 4
 Since $F_0 = 0$, there is no DC term in the output. Now we can calculate the rest of the Fourier series coefficients and their corresponding frequency response.
 
 \begin{align*}
-F_1 = \frac{j}{3},\ H(3) = 4e^{-j9} \\
-F_{-1} = \frac{-j}{1},\ H(-3) = 4e^{j9} \\
-F_2 = \frac{j2}{7},\ H(6) = 4e^{-j18} \\
-F_{-2} = \frac{-j2}{3},\ H(-6) = 4e^{j18}
+F_1 = \frac{j}{3},\ H(3) = 4e^{-j6} \\
+F_{-1} = \frac{-j}{1},\ H(-3) = 4e^{j6} \\
+F_2 = \frac{j2}{7},\ H(6) = 4e^{-j12} \\
+F_{-2} = \frac{-j2}{3},\ H(-6) = 4e^{j12}
 \end{align*}
 
 Now we have the Fourier series coefficients for the output. Recall that this is an exponential Fourier series with fundamental frequency $\omega_0 = 3$ rad/s, so each coefficient is multiplied with $e^{jn\omega_0t}$ to produce the full output. Hence,
 
 \[
-\boxed{y(t) = \frac{j4}{3}e^{-j9}e^{j3t} - j4e^{j9}e^{-j3t} + \frac{j8}{7}e^{-j18}e^{j6t}- \frac{j8}{3}e^{j18}e^{-j6t}}
+\boxed{y(t) = \frac{j4}{3}e^{-j6}e^{j3t} - j4e^{j6}e^{-j3t} + \frac{j8}{7}e^{-j12}e^{j6t}- \frac{j8}{3}e^{j12}e^{-j6t}}
 \]
 This solution could be simplified further, but this form is sufficient to earn full points so it is recommended to save time by not simplifying if not needed.
 
@@ -258,6 +259,106 @@ f_0 = \frac{\omega_0}{2\pi} = \frac{3}{2\pi}
 \]
 
 Therefore, T = $\frac{1}{f_0} = \boxed{\frac{2\pi}{3}\ [s]}$
+
+\end{questions}
+
+\newpage
+
+\item \textbf{The two parts of this problem can be solved independently.}
+
+\begin{questions}
+\question Determine the frequency response $H(\omega)$, given the input voltage $V_i$ and output voltage $V_o$. Simplify your answer to rectangular form without fractions in the numerator or denominator.
+
+\begin{center}
+\begin{circuitikz}[american, scale=0.9, transform shape]
+    \draw (0,0) to[V, l=$V_i$, invert] (0,3)
+          to[R, l=$2\,\Omega$] (3,3)
+          to[R, l_=$4\,\Omega$, *-*] (3,0)
+          -- (0,0);
+    \draw (3,3) -- (5,3)
+          to[L, l_=$\frac{1}{2}\,\mathrm{H}$] (5,0)
+          -- (3,0);
+    \draw (5,3) to[short, -o] (6.5,3);
+    \draw (5,0) to[short, -o] (6.5,0);
+    \draw (6.5,3) to[open, v^=$V_o$] (6.5,0);
+\end{circuitikz}
+\end{center}
+
+\textbf{Solution: } First convert every element to its impedance. The resistors keep their values, and the inductor becomes $Z = j\omega L$:
+\[
+Z_{2\Omega} = 2, \qquad Z_{4\Omega} = 4, \qquad Z_{L} = j\omega \cdot \frac{1}{2} = \frac{j\omega}{2}
+\]
+
+The $4\,\Omega$ resistor and the inductor are in parallel, and $V_o$ is the voltage across that parallel combination. Call it $Z_p$:
+\[
+Z_p = 4 \parallel \frac{j\omega}{2} = \frac{4 \cdot \frac{j\omega}{2}}{4 + \frac{j\omega}{2}} = \frac{2j\omega}{4 + \frac{j\omega}{2}} = \frac{4j\omega}{8 + j\omega}
+\]
+(the last step multiplies the numerator and denominator by 2 to clear the fraction).
+
+$Z_p$ is in series with the $2\,\Omega$ resistor, so $V_o$ follows from a voltage divider:
+\[
+V_o = V_i \, \frac{Z_p}{2 + Z_p}
+\quad\Rightarrow\quad
+H(\omega) = \frac{V_o}{V_i} = \frac{\frac{4j\omega}{8 + j\omega}}{2 + \frac{4j\omega}{8 + j\omega}}
+\]
+
+Multiply the numerator and denominator by $(8 + j\omega)$:
+\[
+H(\omega) = \frac{4j\omega}{2(8 + j\omega) + 4j\omega} = \frac{4j\omega}{16 + j6\omega}
+\]
+
+Dividing the numerator and denominator by 2:
+\[
+\boxed{H(\omega) = \frac{j2\omega}{8 + j3\omega}}
+\]
+
+\textbf{Sanity check:} At $\omega = 0$ the inductor is a short circuit, so $V_o = 0$, and indeed $H(0) = 0$. As $\omega \to \infty$ the inductor is an open circuit, leaving a plain resistive divider $\frac{4}{2+4} = \frac{2}{3}$, and indeed $H(\omega) \to \frac{j2\omega}{j3\omega} = \frac{2}{3}$.
+
+\newpage
+
+\question Consider the following Th\'evenin equivalent phasor circuit connected to the external load $Z_L$:
+
+\begin{center}
+\begin{circuitikz}[american, scale=0.9, transform shape]
+    \draw (0,0) to[V, l=$4-j2\ \mathrm{V}$, invert] (0,3)
+          to[generic, l=$2+j\frac{3}{2}\ \Omega$, -*] (4,3)
+          to[generic, l=$Z_L$] (4,0)
+          to[short, *-] (0,0);
+    \node[above right] at (4,3) {$a$};
+    \node[below right] at (4,0) {$b$};
+\end{circuitikz}
+\end{center}
+
+\begin{parts}
+\part Determine the average available power of the circuit.
+
+\textbf{Solution: } From the figure, the Th\'evenin voltage and impedance are
+\[
+V_T = 4 - j2\ \text{V}, \qquad Z_T = R_T + jX_T = 2 + j\frac{3}{2}\ \Omega \quad\Rightarrow\quad R_T = 2\ \Omega
+\]
+
+The available power of a Th\'evenin circuit is
+\[
+P_a = \frac{|V_T|^2}{8R_T}
+\]
+(with a matched load the reactances cancel, so $|I| = \frac{|V_T|}{2R_T}$ and $P = \frac{1}{2}|I|^2R_T = \frac{|V_T|^2}{8R_T}$; the $\frac{1}{2}$ is there because phasor magnitudes are peak amplitudes). Note that only the real part $R_T$ appears, not the full $Z_T$.
+
+\[
+|V_T|^2 = 4^2 + (-2)^2 = 20
+\quad\Rightarrow\quad
+P_a = \frac{20}{8 \cdot 2} = \frac{20}{16} = \boxed{\frac{5}{4}\ \text{W}}
+\]
+
+\part Provide the choice of $Z_L$ to extract the full average available power from the circuit. Express your answer in rectangular form.
+
+\textbf{Solution: } Maximum average power is transferred when the load is the complex conjugate of the Th\'evenin impedance (matched load):
+\[
+Z_L = Z_T^* = \boxed{2 - j\frac{3}{2}\ \Omega}
+\]
+
+\textbf{Check:} With this load the total impedance is $Z_T + Z_L = 4\ \Omega$ (the reactances cancel), so $|I|^2 = \frac{|V_T|^2}{4^2} = \frac{20}{16} = \frac{5}{4}$. The power absorbed by the load is then $\frac{1}{2}|I|^2 R_L = \frac{1}{2}\cdot\frac{5}{4}\cdot 2 = \frac{5}{4}$ W, which matches part (a).
+
+\end{parts}
 
 \end{questions}
 
