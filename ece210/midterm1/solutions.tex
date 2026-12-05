@@ -295,9 +295,77 @@ Now, we can solve for the power using $P=\frac{V^2}{R}$:
 
 \newpage
 
+\subsection*{Loop Current Method}
+
+\paragraph{6)} Consider the circuit below. Obtain a set of three linearly independent equations in terms of the loop currents $I_1$, $I_2$ and $I_3$ and no other variables, that can be used to determine the loop currents. Simplify your equations and write them with integer-valued coefficients.
+
+\begin{figure}[ht!]
+\centering
+\begin{circuitikz}[american, transform shape, voltage dir = old]
+\draw (0,0) to[I, l=$\frac{9}{2}\text{A}$] (0,3) to[short] (3,3) to[R, l=$2\Omega$] (6,3) to[R, l=$2\Omega$] (9,3);
+\draw (3,3) to[R, l=$2\Omega$] (3,0);
+\draw (6,0) to[cV, l=$3I_x$] (6,3);
+\draw (9,0) to[V, l_=$7\text{V}$] (9,3);
+\draw (0,0) to[short] (3,0) to[R, l_=$2\Omega$] (6,0) to[short] (9,0);
+\draw[-latex] (3.3,3.75) -- (4.0,3.75);
+\node at (3.65,3.75) [anchor=south] {$I_x$};
+\draw[-latex] (1.05,1.95) arc (150:-150:0.55);
+\node at (1.5,1.5) {$I_1$};
+\draw[-latex] (3.85,1.95) arc (150:-150:0.55);
+\node at (4.3,1.5) {$I_2$};
+\draw[-latex] (7.05,1.95) arc (150:-150:0.55);
+\node at (7.5,1.5) {$I_3$};
+\end{circuitikz}
+\end{figure}
+
+\subparagraph{Solution} The $\frac{9}{2}$A current source sits only on loop 1, so it sets $I_1$ directly:
+\begin{center}
+$I_1 = \frac{9}{2}$ \\[2mm]
+$2I_1 = 9$
+\end{center}
+
+Next, apply KVL around loop 2, going clockwise and adding up the voltage drops. Notice that $I_x$ flows only through the top $2\Omega$ resistor of loop 2, so $I_x = I_2$:
+\begin{center}
+$-2(I_1 - I_2) + 2(I_2 - 0) + 3I_x + 2(I_2 - 0) = 0$ \\[2mm]
+$-2(I_1 - I_2) + 2I_2 + 3I_2 + 2I_2 = 0$ \\[2mm]
+$-2I_1 + 9I_2 = 0$
+\end{center}
+
+Now apply KVL around loop 3, again using $I_x = I_2$:
+\begin{center}
+$-3I_x + 2(I_3 - 0) + 7 = 0$ \\[2mm]
+$-3I_2 + 2I_3 = -7$
+\end{center}
+
+Writing all three equations with integer-valued coefficients:
+
+\[
+\boxed{
+\renewcommand{\arraystretch}{1.5}
+\begin{array}{rcrcrcr}
+2I_1 & + & 0I_2 & + & 0I_3 & = & 9 \\
+-2I_1 & + & 9I_2 & + & 0I_3 & = & 0 \\
+0I_1 & - & 3I_2 & + & 2I_3 & = & -7
+\end{array}
+}
+\]
+
+\textbf{Note:} Since the $3I_x$ source is shared between loops 2 and 3, you could also replace either one of the last two equations with KVL around the outer loop formed by loops 2 and 3 together:
+
+\begin{center}
+$-2(I_1 - I_2) + 2(I_2 - 0) + 2(I_3 - 0) + 7 + 2(I_2 - 0) = 0$ \\[2mm]
+$-2I_1 + 6I_2 + 2I_3 = -7$
+\end{center}
+
+This is just the sum of the loop 2 and loop 3 equations (the $3I_x$ terms cancel), so the set of three equations stays linearly independent.
+
+\vfill
+
+\newpage
+
 \subsection*{N-Order Circuits}
 
-\paragraph{6)} Initially, the capacitor holds some charge $Q_0$, and both sources are off, with a value of 0 volts and amps respectively. At time $t = 0$, both the voltage and current source are turned on.
+\paragraph{7)} Initially, the capacitor holds some charge $Q_0$, and both sources are off, with a value of 0 volts and amps respectively. At time $t = 0$, both the voltage and current source are turned on.
 
 \begin{figure}[ht!]
 \centering
@@ -366,7 +434,7 @@ Plug this into the solution to get:
 
 \vfill
 
-\paragraph{7)} Initially, capacitor $C_1$ is entirely discharged.
+\paragraph{8)} Initially, capacitor $C_1$ is entirely discharged.
 
 \begin{figure}[ht!]
 \centering
@@ -449,7 +517,7 @@ Notice that this is a zero-input solution, since there are no sources. You might
 
 \subsection*{Operational Amplifiers}
 
-\paragraph{8)} In ECE 210, operational amplifiers are treated as magic triangles with specific input output relations. A more realistic op-amp model would look something like this;
+\paragraph{9)} In ECE 210, operational amplifiers are treated as magic triangles with specific input output relations. A more realistic op-amp model would look something like this;
 
 \[
 i_+ = i_- = 0
