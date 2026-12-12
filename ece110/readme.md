@@ -10,7 +10,7 @@
 
 -Blank Notes: Does not exist
   
--Solutions Notes: Does not exist
+-Solutions Notes: Missing solutions for problems 3-5, 8-12, 15-16
   
 -Date Last Updated: 12/5/26
 

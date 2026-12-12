@@ -1,0 +1,151 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+\begin{document}
+
+\title{ECE 110 Quiz/Midterm 1 Review}
+\author{Author: Members of HKN}
+\date{}
+\maketitle
+
+\section*{Introduction}
+This worksheet does not cover content in lectures after November 25th and is not meant to be a replacement for any practice exams or section reviews. Use this worksheet as a quick refresher for various topics throughout the semester and for slightly different questions than the homeworks.
+
+\section*{Formulas not on the help sheet}
+\textbf{Note:} All formulas required for the questions are assumed to be known, as they are not provided in this sheet.
+
+\pagebreak
+
+\section*{Quantities and Units}
+\hspace{\parindent}\textbf{Question 1:} What are the units for voltage, current, charge, and resistance?
+\indent\textbf{Solution:} Voltage: Volts (V), current: Amperes (A), charge: Coulombs (C), resistance: Ohms ($\Omega$).
+\vspace{0.3cm}
+
+\textbf{Question 2:} Write each of the following in base units: (e.g. $1$ mV = $0.001$ V = $10^{-3}$ V).
+
+\textbf{Solutions:}
+\begin{itemize}
+    \item 1 GHz: $1\cdot10^9$ Hz
+    \item 5 MV: $5\cdot10^5$ V
+    \item 7 KV: $7\cdot10^3$ V
+    \item 2.5 mA: $2.5\cdot10^{-3}$ A
+    \item 3.14 $\mu$C: $3.14\cdot10^{-6}$ C
+    \item 0.79 nF: $0.79\cdot10^{-9} = 7.9\cdot10^{-10}$ F
+    \item 12.5 pF: $12.5\cdot10^{-12} = 1.25\cdot10^{-11}$ F
+    \item 14.4 fF: $14.4\cdot10^{-15} = 1.44\cdot10^{-14}$ F
+\end{itemize}
+\vspace{0.3cm}
+
+\textbf{Question 3:} A current of 15 A flows throughs a wire for 34 minutes. What is the charge that has moved through a cross-section of that wire over that same time period?
+
+\section*{Ohm's Law and Resistors}
+
+\hspace{\parindent}\textbf{Question 4:} You wish to make an 8 $\Omega$ electric heating coil from 18 gauge nichrome wire.
+The resistivity of nichrome is 1E-4 Ohm-cm and the cross sectional area of 18 gauge wire is 0.001276 $\text{in}^2$ (2.54 cm = 1 inch). What is the length of the wire?
+\vspace{0.3cm}
+
+\textbf{Question 5:} What is the power dissipated with a current of 3 A drawn through this wire?
+\vspace{0.3cm}
+
+\textbf{Question 6:} A current of 5 A flows through a resistor of 3.3 k$\Omega$ resistance. What is the voltage across the resistor?
+
+\textbf{Solution:} $V = IR = 5\cdot3.3 = \boxed{16.5\,\text{MV}}$
+\vspace{0.3cm}
+
+\textbf{Question 7:} A resistor of 5 k$\Omega$ resistance has 40 volts applied across it. Find the value of the current through the resistor.
+
+\textbf{Solution:} $I = \frac{V}{R} = \frac{40}{5} = \boxed{8\,\text{mA}}$.
+\section*{Energy and Power}
+\hspace{\parindent}\textbf{Question 8:} If a battery is labeled at 21 V and 1400 mAh, how much energy does it store?
+\vspace{0.3cm}
+
+\textbf{Question 9:} If a resistor of 3k$\Omega$ is rated at a maximum power dissipation of 0.25 Watts, what is the maximum current it can safely handle without damage?
+What is the power dissipated with a 15-volt drop across it?
+\vspace{0.3cm}
+
+\textbf{Question 10:} If a 15 kWh battery has to be recharged using a 60\% efficient generator with peak power of 250 W, how long does the generator need to run to fully charge the battery?
+\vspace{0.3cm}
+
+\textbf{Question 11:} What is the energy stored in a 3 nF capacitor charged to 5V?
+\vspace{0.3cm}
+
+\textbf{Question 12:} How many 4 $\mu$F capacitors charged to 9 V are needed to store the same amount of energy as 12 2$\mu$F capacitors charged to 18 V?
+
+\section*{Series and Parallel Combinations}
+\hspace{\parindent}\textbf{Question 13:}
+\begin{center}
+
+        \includegraphics[width=0.5\linewidth]{figures/q13.png}
+
+\end{center}
+
+For each of the resistor pairs, determine if they are in series, in parallel, both, or neither.
+
+\textbf{Solutions:}
+\begin{itemize}
+    \item $E_1$ and $E_4$: Neither
+    \item $E_6$ and $E_9$: Parallel
+    \item $E_{13}$ and $E_{12}$: Series
+    \item $E_{13}$ and $E_{10}$: Neither
+\end{itemize}
+\vspace{0.3cm}
+
+\textbf{Question 14:} Consider resistor $R_1 = 6\Omega$ and $R_2 = 12\Omega$. What is their equivalent resistance in series and in parallel?
+
+\textbf{Solution:} Series: $6 + 12 = \boxed{18\,\Omega}$.
+Parallel: $(6^{-1} + 12^{-1})^{-1} = \boxed{3\,\Omega}$.
+\section*{Nodes and Kirchhoff's Laws}
+\hspace{\parindent}\textbf{Question 15:} State Kirchhoff's Voltage Law and Kirchhoff's Current Law.
+\vspace{0.5cm}
+
+\textbf{Question 16:} Given the circuit below, find V1, V3, V6, I2, I4, and I5. ($V_2=16V, V_4=12V, V_5=20V, I_1=2A, I_3=4A, I_6=1A$)
+
+\begin{center}
+    \includegraphics[width=0.75\linewidth]{figures/q14.png}
+\end{center}
+\textbf{Question 17:} Find the voltage of the 3$\Omega$ resistor in the circuit below.
+
+\begin{center}
+    \includegraphics[width=0.75\linewidth]{figures/q16.png}
+\end{center}
+\textbf{Solution:} The 1 Ohm and 3 Ohm resistors are in parallel with the current source. Therefore, the voltage across both resistors is equal to 2V. From here, we can use the voltage divider rule because the resistors are in series.
+\begin{align*}
+    V_1 &= \frac{3}{1+3} \cdot 2 \\
+        &= \boxed{\frac{3}{2} \ V}
+\end{align*}
+\vspace{0.3cm}
+
+\textbf{Question 18:} What value of R will result in Vo = 1V for the following circuit? (given: $R_1=9\Omega, R_2=30\Omega, R_3=10\Omega, V_s=4V$)
+
+\begin{center}
+    \includegraphics[width=0.75\linewidth]{figures/q17.png}
+\end{center}
+
+1. We know that the voltage across parallel circuits is the same. As this is the case, if \( V_0 = 1 \, \text{V} \), the voltage at \( R_1 \) is \( 3 \, \text{V} \), since \( V_s = 4 \, \text{V} \).
+
+2. By the voltage divider rule, for \( R_1 \) to be \( 3 \, \text{V} \), the resistance of the three resistors in parallel must be \(\frac{1}{3}\) of that of \( R_1 \). Since \( R_1 = 9 \, \Omega \), the combination of \( R_2, R_3 \), and \( R \) in parallel must be \( 3 \, \Omega \).
+
+3. Thus:
+\[
+3 = \left( \frac{1}{30} + \frac{1}{10} + \frac{1}{R} \right)^{-1}.
+\]
+
+Solving for \( R \), we find:
+\[
+\frac{1}{R} = \frac{1}{3} - \left( \frac{1}{30} + \frac{1}{10} \right),
+\]
+\[
+\frac{1}{R} = \frac{1}{3} - \frac{4}{30},
+\]
+\[
+\frac{1}{R} = \frac{10}{30} - \frac{4}{30} = \frac{6}{30} = \frac{1}{5}.
+\]
+\[
+\boxed{R = 5 \, \Omega.}
+\]
+
+
+\end{document}
