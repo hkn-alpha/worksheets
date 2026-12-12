@@ -489,5 +489,131 @@ Now, let's say we multiply the value of each role of the dice by 3 and add 4.
     \]
 \end{answer}
 \end{enumerate}
+\begin{exercise}
+You are in charge of introducing a new game in a casino near campus. The game is simple: a player throws a six-sided dice and based on the number rolled, gets a payout. $X$ is a random variable of the dice rolled. To make the highest win amount more appealing, the casino requested the payout to be equal $g(x) = X^2$ dollars.
+\begin{enumerate}[label=\Alph*.]
+\item What should the minimum cost of participation be to make sure that students will keep loosing money? (cost of participation should be greater than the expected value of payout)
+\end{enumerate}
+\end{exercise} 
+\begin{answer}
+\newline To solve the problem, LOTUS can be used.
+\newline$$p_x = \frac{1}{6}$$
+\newline$$E[g(x)] = p_x * (g(1) + g(2) + g(3) + g(4) + g(5) + g(6)) = \frac{1}{6} * (1 + 4 + 9 + 16 + 25 + 36) = 15.17$$
+\newline The participation cost should be at least $\$15.17$ to feed the casino.
+\end{answer}
+
+\begin{exercise}
+A box contains 4 balls, an unknown number $\theta \in \{0, 1, 2, 3, 4\}$ of which are red and the rest are blue. You draw 3 balls WITH REPLACEMENT in this sequence: Red, Blue, Red.
+\begin{enumerate}[label=\Alph*.]
+\item Find the likelihood function $L(\theta)$ for $\theta \in \{0, 1, 2, 3, 4\}$.
+\item Find the Maximum Likelihood Estimate $\hat{\theta}_{\text{ML}}$.
+\end{enumerate}
+\end{exercise}
+\begin{answer}
+\begin{enumerate}[label=\Alph*.]
+\item $$P(Red) = \frac{\theta}{4};$$
+$$P(Blue) = 1 - P(Red) = 1 - \frac{\theta}{4} = \frac{4 - \theta}{4}$$
+$$L(\theta) = \prod_{i=1}^n (P(X_i)) = P(Red) * P(Blue) * P(Red) = \frac{4\theta^2 - \theta^3}{64}$$
+
+\item $$L(0) = 0; L(1) = \frac{3}{64}; L(2) = \frac{8}{64}; L(3) = \frac{9}{64}; L(4) = 0$$
+\newline Likelihood is maximized at $\hat{\theta}_{\text{ML}} = 3$
+
+\end{enumerate}
+\end{answer}
+
+\begin{exercise}
+Over 4 days, a vending machine dispenses extra snacks k = (1, 3, 2, 2) times per day. Model daily extra snacks as a Poisson($\lambda$) distribution. 
+\begin{enumerate}[label = \Alph*.]
+    \item Find $\hat{\lambda}_{\text{ML}}$
+\end{enumerate}
+\end{exercise}
+\begin{answer}
+\begin{enumerate}[label=\Alph*.]
+\item $$L(\lambda) = \prod_{i=1}^n \frac{\lambda^{x_i}e^{-\lambda}}{x_i!} = \frac{\lambda^{1+3+2+2}e^{-4\lambda}}{1!3!2!2!} = \frac{\lambda^8e^{-4\lambda}}{24}$$
+$$l(\lambda) = ln[L(\lambda)] = ln(\lambda^8) + ln(e^{-4\lambda}) - ln(24) = 8ln(\lambda) - 4\lambda - ln(24)$$
+$$\frac{d}{d\lambda}[l(\lambda)] = \frac{8}{\lambda} - 4 = 0\text{, since we want to find the extrema}$$
+$$\lambda = \frac{8}{4} = 2$$
+$$\hat{\lambda}_{\text{ML}} = 2$$
+
+\end{enumerate}
+\end{answer}
+
+\begin{exercise}
+The number of spam emails $X$ arriving in an inbox during a given hour is a non-negative integer-valued random variable with mean $E[X] = 3$.
+\begin{enumerate}[label = \Alph*.]
+\item Using Markov's inequality, find an upper bound on the probability $P(X \ge 12)$.
+\item Suppose you also know that $X \ge 2$ is always true (i.e., $P(X \ge 2) = 1$). Apply Markov's inequality to the non-negative random variable $Y = X - 2$ to get a tighter upper bound on $P(X \ge 12)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{answer}
+\begin{enumerate}[label = \Alph*.]
+\item Since $X \ge 0$, Markov's inequality gives:$P(X \ge 12) \le \frac{E[X]}{12} = \frac{3}{12} = \frac{1}{4}$
+\item $$Y = X - 2 \ge 0 \text{ with } E[Y] = E[X] - 2 = 3 - 2 = 1$$
+$$P(X \ge 12) = P(Y \ge 10) \le \frac{E[Y]}{10} = \frac{1}{10}$$
+
+\end{enumerate}
+\end{answer}
+
+\begin{exercise}
+A biased coin with probability of heads $p = 0.2$ is flipped $n$ times independently. Let $S$ be the total number of heads observed, and let $\hat{p} = \frac{S}{n}$ be the sample proportion of heads.
+\begin{enumerate}[label = \Alph*.]
+\item Find the mean and variance of $\hat{p}$ in terms of $n$.
+\item Using Chebyshev's inequality, find the minimum number of flips $n$ required to guarantee that $P(|\hat{p} - 0.2| \ge 0.05) \le 0.16$
+\end{enumerate}
+\end{exercise}
+
+\begin{answer}
+\begin{enumerate}[label = \Alph*.]
+\item$S \sim Binomial(n, 0.2)$
+$$E[S] = 0.2n; Var(S) = n(0.2)(0.8)$$
+\newline\text{Scaling by 1/n}:
+$$E[\hat{p}] = \frac{0.2n}{n} = 0.2; Var(\hat{p}) = \frac{0.16n}{n^2} = \frac{0.16}{n}$$
+
+\item $$P(|\hat{p} - 0.2| \ge 0.05) \le \frac{\frac{0.16}{n}}{0.05^2} = \frac{64}{n}$$
+$$\frac{64}{n} \le 0.16$$
+\newline$n \ge 400$ flips.
+
+\end{enumerate}
+\end{answer}
+
+\begin{exercise}
+A communication receiver observes a single discrete packet count $X$ to decide between two hypotheses:
+\newline$H_0$ (Idle channel): $X \sim \text{Geometric}(p_0 = 0.5)$, with PMF $p_0(k) = (0.5)^k$
+\newline$H_1$ (Active channel): $X \sim \text{Geometric}(p_1 = 0.2)$, with PMF $p_1(k) = (0.8)^{k-1}(0.2)$
+\begin{enumerate}[label = \Alph*.]
+\item Find the Maximum Likelihood (ML) decision rule.
+\end{enumerate}
+\end{exercise}
+
+\begin{answer}
+\begin{enumerate}[label = \Alph*.]
+\item The ML rule chooses $H_1$ when $\Lambda(k) = \frac{p_1(k)}{p_0(k)} \ge 1$
+\newline$$\frac{(0.8)^{k-1}(0.2)}{0.5^k} \ge 1$$    $$(\frac{0.2}{0.8})(\frac{0.8}{0.5})^k \ge 1$$
+$$(\frac{8}{5})^k \ge 4$$
+$$k(ln(8) - ln(5)) \ge ln(4)$$
+\newline Choose $H_1$ when $k \ge \frac{ln(4)}{ln(8) - ln(5)}$
+
+\end{enumerate}
+\end{answer}
+
+\begin{exercise}
+Consider the same channel detection setup as Exercise 27, where $X$ has PMF $p_0(k) = (0.5)^k$ under $H_0$ and $p_1(k) = (0.8)^{k-1}(0.2)$ under $H_1$. Now suppose prior probabilities are known: the channel is idle $80\%$ of the time ($P(H_0) = 0.8$) and active $20\%$ of the time ($P(H_1) = 0.2$).
+\begin{enumerate}[label = \Alph*.]
+\item Write down the Maximum A Posteriori (MAP) likelihood ratio test inequality.
+\item If the receiver observes $X = 4$, which hypothesis does the MAP rule choose?
+\end{enumerate}
+\end{exercise}
+
+\begin{answer}
+\begin{enumerate}[label = \Alph*.]
+\item The MAP rule chooses $H_1$ when $\Lambda(k) = \frac{p_1(k)}{p_0(k)} \ge \frac{P(H_0)}{P(H_1)}$
+\newline $$\frac{1}{4}(1.6)^k \ge \frac{0.8}{0.2} = 4$$ 
+\newline$$(1.6)^k \ge 16$$ 
+\item Plugging in $k = 4$:$$\Lambda(4) = \frac{1}{4}(1.6)^4 = \frac{6.5536}{4} = 1.6384$$Since the likelihood ratio $\Lambda(4) = 1.6384$ is less than the MAP threshold $\frac{P(H_0)}{P(H_1)} = 4$, the MAP rule chooses $H_0$.
+
+\end{enumerate}
+\end{answer}
+
 \end{document}
 

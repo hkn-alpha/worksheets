@@ -8,7 +8,7 @@
 
 # Midterm 1:
 
--Blank Notes:
+-Blank Notes: Does not exist
   
 -Solutions Notes: Missing solutions for problems 3-5, 8-12, 15-16
   

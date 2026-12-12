@@ -34,9 +34,12 @@ IEEE-754:
 
 -Blank Notes:
   
--Solutions Notes:
+-Solutions Notes: 
+
+Adders, ALUs, and Bit-Slicing:
+- Problem 3.d: No solution
   
--Date Last Updated:
+-Date Last Updated: 12/5/26
 
 # Midterm 3:
 
