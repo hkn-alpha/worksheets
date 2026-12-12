@@ -114,9 +114,47 @@
 
 \newpage
 
+\subsection*{Loop Current Method}
+
+\paragraph{6)} Consider the circuit below. Obtain a set of three linearly independent equations in terms of the loop currents $I_1$, $I_2$ and $I_3$ and no other variables, that can be used to determine the loop currents. Simplify your equations and write them with integer-valued coefficients.
+
+\begin{figure}[ht!]
+\centering
+\begin{circuitikz}[american, transform shape, voltage dir = old]
+\draw (0,0) to[I, l=$\frac{9}{2}\text{A}$] (0,3) to[short] (3,3) to[R, l=$2\Omega$] (6,3) to[R, l=$2\Omega$] (9,3);
+\draw (3,3) to[R, l=$2\Omega$] (3,0);
+\draw (6,0) to[cV, l=$3I_x$] (6,3);
+\draw (9,0) to[V, l_=$7\text{V}$] (9,3);
+\draw (0,0) to[short] (3,0) to[R, l_=$2\Omega$] (6,0) to[short] (9,0);
+\draw[-latex] (3.3,3.75) -- (4.0,3.75);
+\node at (3.65,3.75) [anchor=south] {$I_x$};
+\draw[-latex] (1.05,1.95) arc (150:-150:0.55);
+\node at (1.5,1.5) {$I_1$};
+\draw[-latex] (3.85,1.95) arc (150:-150:0.55);
+\node at (4.3,1.5) {$I_2$};
+\draw[-latex] (7.05,1.95) arc (150:-150:0.55);
+\node at (7.5,1.5) {$I_3$};
+\end{circuitikz}
+\end{figure}
+
+\vfill
+
+\begin{center}
+\renewcommand{\arraystretch}{2.5}
+$\begin{array}{ccccccc}
+\rule{2.5cm}{0.4pt}\; I_1 & + & \rule{2.5cm}{0.4pt}\; I_2 & + & \rule{2.5cm}{0.4pt}\; I_3 & = & \rule{2.5cm}{0.4pt} \\
+\rule{2.5cm}{0.4pt}\; I_1 & + & \rule{2.5cm}{0.4pt}\; I_2 & + & \rule{2.5cm}{0.4pt}\; I_3 & = & \rule{2.5cm}{0.4pt} \\
+\rule{2.5cm}{0.4pt}\; I_1 & + & \rule{2.5cm}{0.4pt}\; I_2 & + & \rule{2.5cm}{0.4pt}\; I_3 & = & \rule{2.5cm}{0.4pt}
+\end{array}$
+\end{center}
+
+\vfill
+
+\newpage
+
 \subsection*{N-Order Circuits}
 
-\paragraph{6)} Initially, the capacitor holds some charge $Q_0$, and both sources are off, with a value of 0 volts and amps respectively. At time $t = 0$, both the voltage and current source are turned on.
+\paragraph{7)} Initially, the capacitor holds some charge $Q_0$, and both sources are off, with a value of 0 volts and amps respectively. At time $t = 0$, both the voltage and current source are turned on.
 
 \begin{figure}[ht!]
 \centering
@@ -136,7 +174,7 @@
 
 \vfill
 
-\paragraph{7)} Initially, capacitor $C_1$ is entirely discharged.
+\paragraph{8)} Initially, capacitor $C_1$ is entirely discharged.
 
 \begin{figure}[ht!]
 \centering
@@ -162,7 +200,7 @@
 
 \subsection*{Operational Amplifiers}
 
-\paragraph{8)} In ECE 210, operational amplifiers are treated as magic triangles with specific input output relations. A more realistic op-amp model would look something like this;
+\paragraph{9)} In ECE 210, operational amplifiers are treated as magic triangles with specific input output relations. A more realistic op-amp model would look something like this;
 
 \[
 i_+ = i_- = 0
