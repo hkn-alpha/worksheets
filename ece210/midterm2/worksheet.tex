@@ -34,7 +34,7 @@
 }
 
 % ===================== SECTION 1 ======================
-\section{[25 points] The three parts of this problem can be solved independently.}
+\section{[35 points] The three parts of this problem can be solved independently.}
 
 \begin{questions}
 
@@ -135,6 +135,50 @@ Determine the average power of the output signal. \textbf{(5 points)}
 \question Is $f(t)$ periodic? \textbf{(2 points)} \\
 
 \question If $f(t)$ is periodic, determine its period and fundamental frequency. If not, explain why. \textbf{(8 points)}
+\end{questions}
+
+\newpage
+
+% ===================== SECTION 5 ======================
+\section{[23 points] The two parts of this problem can be solved independently.}
+
+\begin{questions}
+
+\question Determine the frequency response $H(\omega)$, given the input voltage $V_i$ and output voltage $V_o$. Simplify your answer to rectangular form without fractions in the numerator or denominator. \textbf{(11 points)}
+
+\begin{center}
+\begin{circuitikz}[american, scale=0.9, transform shape]
+    \draw (0,0) to[V, l=$V_i$, invert] (0,3)
+          to[R, l=$2\,\Omega$] (3,3)
+          to[R, l_=$4\,\Omega$, *-*] (3,0)
+          -- (0,0);
+    \draw (3,3) -- (5,3)
+          to[L, l_=$\frac{1}{2}\,\mathrm{H}$] (5,0)
+          -- (3,0);
+    \draw (5,3) to[short, -o] (6.5,3);
+    \draw (5,0) to[short, -o] (6.5,0);
+    \draw (6.5,3) to[open, v^=$V_o$] (6.5,0);
+\end{circuitikz}
+\end{center}
+
+\question Consider the following Th\'evenin equivalent phasor circuit connected to the external load $Z_L$:
+
+\begin{center}
+\begin{circuitikz}[american, scale=0.9, transform shape]
+    \draw (0,0) to[V, l=$4-j2\ \mathrm{V}$, invert] (0,3)
+          to[generic, l=$2+j\frac{3}{2}\ \Omega$, -*] (4,3)
+          to[generic, l=$Z_L$] (4,0)
+          to[short, *-] (0,0);
+    \node[above right] at (4,3) {$a$};
+    \node[below right] at (4,0) {$b$};
+\end{circuitikz}
+\end{center}
+
+\begin{parts}
+    \part Determine the average available power of the circuit. \textbf{(6 points)}
+    \part Provide the choice of $Z_L$ to extract the full average available power from the circuit. Express your answer in rectangular form. \textbf{(6 points)}
+\end{parts}
+
 \end{questions}
 
 
