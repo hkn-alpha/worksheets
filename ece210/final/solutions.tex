@@ -24,6 +24,8 @@
 \usepackage{float}
 \usepackage{indentfirst}
 
+\usepackage{cancel}
+
 \pagenumbering{arabic}
 
 \begin{document}
@@ -139,7 +141,7 @@ $$\boxed{h(t) = 2t^2 + 4}$$
 V(t) = K\dv[2]{I(t)}{t}
 \]
 
-Let $v(t) = \sin(t)$, and let $K_1 = 4$. Assume all initial conditions are 0 in the circuit, aside from the driving force $v(t)$. Given the circuit below, answer the following questions.
+Let $v(t) = \sin(t)$, and let $K_1 = 2$. Assume all initial conditions are 0 in the circuit, aside from the driving force $v(t)$. Given the circuit below, answer the following questions.
 
 \begin{figure}[ht!]
 \centering
@@ -194,18 +196,36 @@ Note that we are able to remove the $i(0)$ and $i'(0)$ terms, since we are told 
 Partial Fraction Decomposition might not work here; so we have to get a bit clever with how we approach this. For now, let's ignore the 1/2 - we can multiply it back later. Right now, the closest thing on the transform table seems to be the following:
 
 \[
-t\cos(at) = \frac{s^2 - a^2}{(s^2 + a^2)^2}
+t\cos(at) \leftrightarrow \frac{s^2 - a^2}{(s^2 + a^2)^2}
 \]
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\paragraph{Note: } This question was apparently designed with the assumption that the Laplace transform table did include an entry for $t \cos(at)$. As of Fall 2026, the Laplace transform table does not include this known pair, but it is still possible to derive the result assumed.
+
+Expanding out the $\hat{I}(s)$ definition (and ignoring the $\frac{1}{2}$ coefficient yields 
+$$\hat{I}(s) = \frac{1}{(s-j)^2}\frac{1}{(s+j)^2}$$
+This could be a hint to recall the following known pair:
+$$t e^{pt} u(t) \leftrightarrow \frac{1}{(s-p)^2}$$
+so it follows that
+$$t (e^{(j)t} + e^{(-j)t} ) u(t) \leftrightarrow \frac{1}{(s-(j))^2} + \frac{1}{(s-(-j))^2} = \frac{(s+j)^2 + (s-j)^2}{(s+j)^2(s-j)^2} = \frac{2s^2 + 2}{(s^2+1)^2}$$
+The sum of the exponentials can be turned into a cosinusoid with Euler's Formula, and algebra can be used to arrive at the final result:
+$$t (2 \cos(t) ) u(t) \leftrightarrow  \frac{2s^2 + 2}{(s^2+1)^2}$$
+$$t  \cos(t) u(t) = \boxed{t \cos(t) \leftrightarrow  \frac{s^2 + 1}{(s^2+1)^2}}$$
+which is the assumed known pair with $a = 1$ specified.
+
+\noindent\rule{\textwidth}{0.4pt}
+
 Let's see if we can do something with that.
 
 \[
-at\cos(at) = \frac{as^2 - a^3}{(s^2 + a^2)^2}
+at\cos(at) \leftrightarrow \frac{as^2 - a^3}{(s^2 + a^2)^2}
 \]
 \[
-\sin(at) = \frac{a}{s^2+a^2} = \frac{as^2 + a^3}{(s^2 + a^2)^2}
+\sin(at) = \frac{a}{s^2+a^2} \leftrightarrow \frac{as^2 + a^3}{(s^2 + a^2)^2}
 \]
 \[
-\sin(at) - at\cos(at) = \frac{2a^3}{(s^2 + a^2)^2}
+\sin(at) - at\cos(at) \leftrightarrow \frac{2a^3}{(s^2 + a^2)^2}
 \]
 
 With $a = 1$, we can now pretty much directly write down what our $i(t)$ should end up being (note that we are now re-including the 1/2 that we got rid of earlier):
@@ -214,6 +234,11 @@ With $a = 1$, we can now pretty much directly write down what our $i(t)$ should 
 \boxed{i(t) = \frac{1}{4}\big(\sin(t) - t\cos(t)\big)}
 \]
 
+The problem also asks for the voltage $v_x(t)$; since the component's $I-V$ relationship is explicitly provided, we can simply plug in $i(t)$ and $K_1$ to obtain:
+$$v_x(t) = 2 \frac{d^2}{dt^2}\left(\frac{1}{4}\big(\sin(t) - t\cos(t)\big) \right)$$
+$$v_x(t) = \frac{2}{4}\left[ \frac{d^2}{dt^2}\big(\sin(t) - t\cos(t)\big) \right]$$
+$$v_x(t) = \frac{1}{2}\left[ \frac{d}{dt}\big(\cancel{\cos(t)} - [\cancel{\cos(t)} + -t\sin(t)] \big) \right] =\frac{1}{2}\left[ \frac{d}{dt}t\sin(t)\right] $$
+$$\boxed{v_x(t) = \frac{1}{2}\big( t \cos(t) + \sin(t)\big)}$$
 \paragraph{Note:} This solution blows up as time goes to infinity. This makes sense if you think about the value of the coefficient $K$ - since it is greater than 1, that means that changes in $v(t)$ are being amplified with no constraint. A 'clean' second derivative component is almost entirely unrealizable in practice, and this is just a theoretical problem.
 
 \newpage
